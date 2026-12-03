@@ -10,6 +10,7 @@ export const DASHBOARD_ROUTES: Routes = [
         path: 'dashboard',
         children: [],
       },
+      // loadChidren example
       {
         path: 'element',
         loadChildren: () =>
@@ -18,6 +19,7 @@ export const DASHBOARD_ROUTES: Routes = [
           ),
         // canActivate: [LoginGuard],
       },
+      // loadComponent example
       {
         path: 'element2',
         loadComponent: () =>
