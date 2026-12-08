@@ -347,9 +347,9 @@ export class TableElementComponent implements OnInit {
   };
 
   basicdata3 = new LocalDataSource([
-    { isChecked: true, column01: '內容文字' },
-    { isChecked: true, column01: '內容文字' },
-    { isChecked: false, column01: '內容文字' },
+    { isChecked: true, column01: '內容文字1' },
+    { isChecked: true, column01: '內容文字2' },
+    { isChecked: false, column01: '內容文字3' },
   ]);
 
   basicTable4: any = {

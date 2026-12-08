@@ -1,0 +1,44 @@
+<nb-layout [nbSpinner]="loading" nbSpinnerStatus="info" nbSpinnerSize="giant">
+    <nb-layout-column>
+        <nb-card>
+            <nb-card-body>
+                <div class="auth-block">
+                    <img class="logo" src="assets/images/logo.png" />
+
+                    <!-- 一般輸入欄位結構 -->
+                    <!-- 必填：essential -->
+                    <!-- 錯誤：error ＋ status="danger" -->
+
+                    <form [formGroup]="loginForm">
+                        <div class="fieldGroup">
+                            <label for="username">帳號</label>
+                            <div>
+                                <input nbInput formControlName="username" fullWidth status="basic" type="text"
+                                    placeholder="請輸入帳號" id="username" />
+                            </div>
+                        </div>
+
+                        <!-- 密碼欄位 -->
+                        <!-- 必填：essential -->
+                        <!-- 錯誤：error ＋ status="danger" -->
+                        <div class="fieldGroup password">
+                            <label for="pwd">密碼</label>
+                            <div>
+                                <input nbInput formControlName="pwd" fullWidth status="basic" [type]="getInputType()"
+                                    placeholder="請輸入密碼" id="pwd" type="pwd" />
+                                <button nbSuffix nbButton ghost (click)="this.showPassword = !this.showPassword;"
+                                    type="button">
+                                    <nb-icon [icon]="showPassword ? 'eye-outline' : 'eye-off-2-outline'" pack="eva"
+                                        [attr.aria-label]="showPassword ? 'hide pwd' : 'show pwd'">
+                                    </nb-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <button nbButton fullWidth status="primary" size="large" class="loginBtn" (click)="loginBtn()"
+                            routerLink="/pages">登 入</button>
+                    </form>
+                </div>
+            </nb-card-body>
+        </nb-card>
+    </nb-layout-column>
+</nb-layout>

@@ -2,15 +2,13 @@ import { Routes } from '@angular/router';
 import { LayoutComponent } from '@theme/layout/layout.component';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'pages', pathMatch: 'full' },
-    // { path: '', redirectTo: 'login', pathMatch: 'full' },
-    // {
-    //     path: 'login',
-    //     // 若 LoginComponent 已改為 standalone: true，推薦用 loadComponent 懶載入（效能較好）
-    //     loadComponent: () =>
-    //         import('./login/login.component').then((m) => m.LoginComponent),
-    //     // 若想維持原本直接載入也可以寫：component: LoginComponent
-    // },
+    { path: '', redirectTo: 'login', pathMatch: 'full' },
+    {
+        path: 'login',
+        // 若 LoginComponent 已改為 standalone: true，推薦用 loadComponent 懶載入（效能較好）
+        loadComponent: () =>
+            import('./@pages/login/login.component').then((m) => m.LoginComponent),
+    },
     {
         path: 'pages',
         // 原本載入 DashboardModule，新版改為直接載入子路由設定檔（如 pages.routes.ts）
